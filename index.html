@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartAgriConnect — Integrated Smart Agriculture Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- JSZip CDN for direct one-click ZIP generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- Sidebar (Strictly retaining your original brand & design) -->
+    <aside class="sidebar">
+      <a class="brand" href="#dashboard" aria-label="Smart Agri-Connect Home">
+        <svg viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="18" fill="#E7F3E8"/>
+          <path d="M12 28C15 20 20 14 28 12C28 20 22 25 14 28Z" fill="#1F5A3A"/>
+          <path d="M14 28C17 23 21 19 26 18" stroke="#84D88A" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <span>AgriConnect</span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Main Navigation"></nav>
+
+      <div class="side-bottom">
+        <button class="side-btn" id="zip-dl-btn" title="Download Complete App as ZIP">
+          <span class="ni">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F5A3A" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </span>
+          Download .ZIP
+        </button>
+        <button class="side-btn" data-go="accessibility">
+          <span class="ni">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5d5d56" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+          </span>
+          Accessibility
+        </button>
+        <button class="side-btn" data-go="settings">
+          <span class="ni">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5d5d56" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </span>
+          Settings
+        </button>
+        <button class="side-btn" id="logout-btn">
+          <span class="ni">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5d5d56" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </span>
+          Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main">
+      <header class="topbar">
+        <div class="search">
+          <label class="field">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#707070" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="gsearch" type="text" placeholder="Search crops, mandi rates, schemes, weather..." autocomplete="off">
+          </label>
+          <div class="suggest" id="suggest" role="listbox"></div>
+        </div>
+
+        <div class="top-actions">
+          <div class="loc-badge">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F5A3A" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span id="top-loc-text">Mysore, Karnataka</span>
+          </div>
+
+          <button class="zip-btn" id="zip-top-btn" title="Download Complete App as ZIP">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download ZIP
+          </button>
+
+          <div class="usermenu">
+            <button class="userchip" id="userchip">
+              <div class="avatar" id="user-initial">R</div>
+              <span class="who">
+                <b id="user-display-name">RAMESH</b>
+                <span id="user-role-label">FARMER · KARNATAKA</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main id="view" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
