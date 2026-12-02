@@ -8,6 +8,11 @@ SmartAgriConnect is a UI/UX design project focused on simplifying agricultural i
 
 The platform aims to help farmers access weather updates, crop recommendations, crop-care guidance, government schemes, market information and AI-powered agricultural assistance through a unified interface.
 
+Figma links:
+https://www.figma.com/design/GqKLvFmgkt6Vy9V3s8Xukj/Untitled?node-id=105-30&p=f  (DESKTOP SCREENS)
+https://www.figma.com/design/GqKLvFmgkt6Vy9V3s8Xukj/Untitled?node-id=0-1&p=f&t=mGRSRAxhTSbDS8dB-0  (MOBILE SCREENS)
+
+
 ## 📌 Project Overview
 
 Agriculture plays an important role in everyday life, but farmers often face difficulties accessing timely information about weather conditions, crop management, government schemes and agricultural practices.
@@ -148,7 +153,8 @@ SmartAgriConnect-UI-UX/
 │   └── Custom-Icons/
 │
 └── Prototype/
-    └── Figma-Link.txt
+    └── Figma-https://www.figma.com/design/GqKLvFmgkt6Vy9V3s8Xukj/Untitled?node-id=105-30&p=f (DESKTOP SCREENS)
+              https://www.figma.com/design/GqKLvFmgkt6Vy9V3s8Xukj/Untitled?node-id=0-1&p=f&t=mGRSRAxhTSbDS8dB-0  (MOBILE SCREENS)
 ```
 
 ## 👥 Team Project
