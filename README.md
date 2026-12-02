@@ -333,8 +333,6 @@ The complete repository represents the collaborative work of all three members, 
 
 The repository documents the complete 18-screen SmartAgriConnect design, including mobile and desktop interfaces, low-fidelity wireframes, high-fidelity designs, custom visual assets and interactive Figma prototypes.
 
-It represents a collaborative design project and does not claim a fully implemented production application or functional backend.
-
 ---
 
 **Designed with the goal of making agriculture smarter, simpler and more accessible. 🌱**
